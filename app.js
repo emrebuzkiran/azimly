@@ -456,8 +456,6 @@ function renderReviews(lang) {
     card.querySelector(".review-avatar").textContent = review.name.trim()
       .split(/\s+/).slice(0, 2).map(word => word[0]).join("");
     card.querySelector("strong").textContent = review.name;
-    const source = card.querySelector("small");
-    source.textContent = lang === "tr" ? "Kapalı test kullanıcısı" : "Beta tester";
     return card;
   });
   document.querySelector(".review-grid").replaceChildren(...cards);
