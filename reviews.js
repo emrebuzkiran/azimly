@@ -1,7 +1,7 @@
 "use strict";
 
 // Kapalı test (dahili test) kullanıcılarının geri bildirimleri (kullanıcı beyanı, 2026-12-14).
-// Kartta yıldız gösterilmez; altta "Kapalı test kullanıcısı" yazar (app.js renderReviews).
+// Puanlar (rating) testçilerin verdiği puanlardır (kullanıcı beyanı, 2026-12-14).
 // Yeni yorum eklerken kişinin iznini alın; ad yalnızca ad + soyadın baş harfi olsun.
 const azimlyReviews = [
   {
