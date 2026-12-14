@@ -1,180 +1,378 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azimly: Alışkanlık Takibi</title>
-<meta name="description" content="Her alışkanlık bir adım, her gün bir zirve. Azimly ile alışkanlıklarını takip et, serini koru, vazgeçme. iPhone ve Android'de ücretsiz.">
-<meta name="theme-color" content="#07090b">
-<meta name="apple-itunes-app" content="app-id=6832035430">
-<link rel="canonical" href="https://azimly.io/">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://azimly.io/">
-<meta property="og:title" content="Azimly: Alışkanlık Takibi">
-<meta property="og:description" content="Her alışkanlık bir adım, her gün bir zirve. iPhone ve Android'de ücretsiz.">
-<meta property="og:image" content="https://azimly.io/img/og.jpg">
-<meta property="og:locale" content="tr_TR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="landing.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="Azimly ile günlük alışkanlıklarını takip et, serini sürdür ve hedeflerine yaklaş. iPhone’a ücretsiz indir veya web demosunu dene.">
+  <meta name="apple-itunes-app" content="app-id=6832035430">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Azimly">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Azimly · Bu sefer bırakmıyorsun.">
+  <meta property="og:description" content="Alışkanlıklarını kaydet, serini takip et ve her gün zirveye bir adım daha yaklaş.">
+  <meta property="og:url" content="https://azimly.io/">
+  <meta property="og:image" content="https://azimly.io/media/paylasim.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Azimly · Bu sefer bırakmıyorsun.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Azimly | Hedef ve alışkanlık takibi</title>
+  <link rel="canonical" href="https://azimly.io/">
+  <link rel="icon" href="./media/app-icon.webp" type="image/webp">
+  <link rel="preload" as="image" href="./media/summit.webp">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="./dm-sans-bold.woff">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./landing.css">
+  <script defer src="./store.js"></script>
+  <script defer src="./reviews.js"></script>
+  <script defer src="./app.js"></script>
 </head>
-<body>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true">
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 4 2 4-6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1.4"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.4"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.4"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4.5" r="2"/><path d="m8 21 3.5-6m4.5 6-2-6-3-3 1.5-4.5M6 13l3-4 3.5-1.5 3 4 3.5 1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6a4 4 0 0 0-4-2H3v15h5a5 5 0 0 1 4 2 5 5 0 0 1 4-2h5V4h-5a4 4 0 0 0-4 2v15"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M21 10h-5a2 2 0 0 0 0 4h5m-4-2h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 5-4 4 4 4M4 9h10a5 5 0 0 1 0 10h-2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m5 4 15 8-15 8V4Zm0 0 10 10m-10 6 10-10"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 0 7-7c0-3-2-5.5-4-7-.2 2-1 3-2 3.5C13.4 7 12 4 10 2.5c.1 3-1 4.8-2.5 6.5C6 10.6 5 12 5 14a7 7 0 0 0 7 7Z"/><path d="M10 18c0-1.5 1-2.4 2-3.3 1 .9 2 1.8 2 3.3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13Zm-3 13a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-fitness" viewBox="0 0 24 24"><path d="m6 4 14 14M3 8l5-5M2 5l3-3m11 19 5-5m-2 6 3-3M5 10l5-5m4 14 5-5" transform="rotate(90 12 12)"/></symbol>
+    <symbol id="i-mount" viewBox="0 0 24 24"><path d="m2 20 8-15 8 15zm12-8 3-5 6 13h-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-t="skip">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><img src="./media/app-icon.webp" alt="" width="34" height="34"><span>Azimly</span></a>
+      <nav class="main-nav" aria-label="Ana menü" data-aria="nav">
+        <a href="#features" data-t="navFeatures">Özellikler</a>
+        <a href="#how" data-t="howLabel">Nasıl çalışır?</a>
+        <a href="#screens" data-t="navScreens">Ekranlar</a>
+        <a href="#faq" data-t="navFaq">SSS</a>
+      </nav>
+      <div class="nav-actions">
+      <div class="languages" role="group" aria-label="Dil seçimi" data-aria="lang">
+        <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="button primary nav-download" aria-haspopup="dialog" aria-controls="store-picker">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span data-t="navDownload">Ücretsiz İndir</span>
+      </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span><span data-t="heroLabel">Hedef ve alışkanlık takibi</span></p>
+          <h1 id="hero-title"><span data-t="heroLine1">Bu sefer</span><br><em data-t="heroLine2">bırakmıyorsun.</em></h1>
+          <p class="hero-description" data-t="heroBody">Spor, okuma, su içmek, erken kalkmak… Hangi alışkanlığı kazanmak istiyorsan Azimly her gün yanında. Ücretsiz indir, ilk hedefini seç.</p>
+          <div class="hero-downloads">
+            <div class="store-actions" data-aria="stores" aria-label="Uygulama mağazaları" role="group">
+              <a target="_top" class="store-link" data-channel="hero" href="https://apps.apple.com/tr/app/azimly-al%C4%B1%C5%9Fkanl%C4%B1k-takibi/id6832035430" aria-label="App Store’dan indir" data-aria="appStoreDownload" data-platform="ios">
+                <img src="./media/app-store-tr.svg" width="181" height="48" data-tr="./media/app-store-tr.svg" data-en="./media/app-store-en.svg" alt="">
+              </a>
+              <a class="android-action button primary" data-platform="android" href="#demo" data-t="androidTry">Web demosunu dene</a>
+            </div>
+            <a class="qr-link" target="_top" href="https://apps.apple.com/app/id6832035430?ct=qr_short&amp;mt=8" data-aria="qrLabel" aria-label="Telefonunda indirme sayfasını aç">
+              <img src="./media/indir-qr.png" width="86" height="86" alt="">
+              <span data-t="qrText">İndirmek için tara</span>
+            </a>
+          </div>
+          <p class="trial" data-platform="android" data-t="androidStatus">Google Play bağlantısı henüz doğrulanmadı.</p>
+        </div>
+        <figure class="hero-visual" role="img" aria-label="Örnek Azimly ekranı. Dört günlük hedeften üçü tamamlanmış." data-aria="heroScreenAlt">
+          <div class="device" aria-hidden="true">
+            <div class="glass">
+              <div class="statusline">9:41<span class="lens"></span>
+                <svg width="47" height="12" viewBox="0 0 47 12" fill="currentColor"><path d="M0 10V7h2v3zm3 0V5h2v5zm3 0V3h2v7zm3 0V1h2v9zm6-6a10 10 0 0 1 14 0l-1.5 1.5a8 8 0 0 0-11 0zm2.5 2.4a6.5 6.5 0 0 1 9 0L25 8a4 4 0 0 0-6 0zm2.5 2.5a3 3 0 0 1 4 0l-2 2z"/><rect x="32" y="2" width="13" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="33.4" y="3.4" width="10.2" height="5.2" rx="1"/></svg>
+              </div>
+              <div class="phone-heading"><strong data-t="today">Bugün</strong><span><svg class="icon"><use href="#i-flame"/></svg><b data-t="streakCount">12 gün</b></span></div>
+              <div class="week"><div><span data-t="day0">Pzt</span><b>10</b></div><div><span data-t="day1">Sal</span><b>11</b></div><div><span data-t="day2">Çar</span><b>12</b></div><div><span data-t="day3">Per</span><b>13</b></div><div><span data-t="day4">Cum</span><b>14</b></div><div><span data-t="day5">Cmt</span><b>15</b></div><div><span data-t="day6">Paz</span><b>16</b></div></div>
+              <div class="daily"><div><b data-t="summit">Bugünün zirvesi</b><span data-t="taskScore">3/4 hedef tamamlandı</span></div><strong data-t="pct">%75</strong></div>
+              <div class="habit-heading" data-t="habitHeading">Alışkanlıklarım</div>
+              <div class="phone-habits">
+                <div style="--tone:#65bbff"><i><svg class="icon"><use href="#i-water"/></svg></i><div><b data-t="waterName">Su iç</b><small data-t="waterAmt">8 / 8 bardak</small></div><span><svg class="icon"><use href="#i-check"/></svg></span></div>
+                <div style="--tone:#ba96ff"><i><svg class="icon"><use href="#i-book"/></svg></i><div><b data-t="readingName">Kitap oku</b><small data-t="readingAmt">20 / 20 sayfa</small></div><span><svg class="icon"><use href="#i-check"/></svg></span></div>
+                <div style="--tone:#70d9a1"><i><svg class="icon"><use href="#i-walk"/></svg></i><div><b data-t="walkingName">Yürüyüş</b><small data-t="walkingAmt">8.000 / 8.000 adım</small></div><span><svg class="icon"><use href="#i-check"/></svg></span></div>
+                <div style="--tone:#ff9b30"><i><svg class="icon"><use href="#i-fitness"/></svg></i><div><b data-t="trainingName">Egzersiz</b><small data-t="trainingAmt">15 / 30 dk</small></div><span><svg class="icon"><use href="#i-check"/></svg></span></div>
+              </div>
+              <div class="dock"><div><svg class="icon"><use href="#i-grid"/></svg><span data-t="today">Bugün</span></div><div><svg class="icon"><use href="#i-mount"/></svg><span data-t="journey">Yolculuk</span></div><div><svg class="icon"><use href="#i-chart"/></svg><span data-t="stats">İstatistik</span></div><div><svg class="icon"><use href="#i-settings"/></svg><span data-t="settings">Ayarlar</span></div></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
 
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="./" aria-label="Azimly ana sayfa">
-      <img src="img/apple-touch-icon.png" alt="" width="34" height="34">
-      <span>AZİMLY</span>
+    <section class="problem-section" aria-labelledby="problem-title">
+      <div class="wrap problem-inner">
+        <h2 id="problem-title" data-t="problemTitle">Ocak’ta spora başladın, Şubat’ta bıraktın mı?</h2>
+        <p data-t="problemBody">Bugün 10 dakika yürüdün. Yarın bir 10 dakika daha. Azimly bu küçük adımları bir araya getirir, serini ve haftalık ilerlemeni gösterir.</p>
+      </div>
+    </section>
+
+    <section class="section wrap features" id="features" aria-labelledby="features-title">
+      <div class="section-heading">
+        <p class="eyebrow" data-t="featuresLabel">Özellikler</p>
+        <h2 id="features-title" data-t="featuresTitle">Her adım seni zirveye yaklaştırır.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div>
+          <h3 data-t="featureStreakTitle">Seri takibi</h3>
+          <p data-t="featureStreak">Kaç gündür aralıksız devam ettiğini gör. Tamamladığın her gün serine eklenir.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div>
+          <h3 data-t="featureGoalsTitle">Ölçülebilir hedefler</h3>
+          <p data-t="featureGoals">10 sayfa oku, 50 soru çöz veya antrenman yap. Hedef miktarını ve hangi günler uygulayacağını sen seç.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
+          <h3 data-t="featureChartsTitle">İlerleme grafikleri</h3>
+          <p data-t="featureCharts">Haftalık ve aylık ilerlemeni karşılaştır. Okuduğun sayfaları, çözdüğün soruları ve diğer kazanımlarını gör.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></div>
+          <h3 data-t="featureSavingsTitle">Birikim ve borç takibi</h3>
+          <p data-t="featureSavings">Para veya altın birikimini kaydet. Borç kapatma hedefinde geriye ne kadar kaldığını gör.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+          <h3 data-t="featureDayTitle">Akıllı hatırlatıcılar</h3>
+          <p data-t="featureDay">Azimly, alışkanlıklarını genellikle kaydettiğin saatlere göre cihazında hatırlatmalar planlar.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon language-icon" aria-hidden="true">TR</div>
+          <h3 data-t="featureLanguageTitle">Türkçe kullanım</h3>
+          <p data-t="featureLanguage">Alışkanlıklarını ve birikim hedeflerini Türkçe arayüzde yönet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow" data-t="howLabel">Nasıl çalışır?</p>
+          <h2 id="how-title" data-t="howTitle">Üç adımda başla.</h2>
+        </div>
+        <ol class="steps">
+          <li><div><h3 data-t="step1Title">İndir</h3><p data-t="step1">Azimly’yi iPhone’una ücretsiz indir.</p></div></li>
+          <li><div><h3 data-t="step2Title">Alışkanlığını seç</h3><p data-t="step2">Hedefini ve hangi günler uygulayacağını belirle.</p></div></li>
+          <li><div><h3 data-t="step3Title">Her gün işaretle</h3><p data-t="step3">Tamamladıklarını kaydet, serini ve ilerlemeni takip et.</p></div></li>
+        </ol>
+        <div class="store-actions" data-aria="stores" aria-label="Uygulama mağazaları" role="group">
+              <a target="_top" class="store-link" data-channel="steps" href="https://apps.apple.com/tr/app/azimly-al%C4%B1%C5%9Fkanl%C4%B1k-takibi/id6832035430" aria-label="App Store’dan indir" data-aria="appStoreDownload" data-platform="ios">
+                <img src="./media/app-store-tr.svg" width="181" height="48" data-tr="./media/app-store-tr.svg" data-en="./media/app-store-en.svg" alt="">
+              </a>
+              <a class="android-action button primary" data-platform="android" href="#demo" data-t="androidTry">Web demosunu dene</a>
+            </div>
+      </div>
+    </section>
+
+    <section class="section wrap screens" id="screens" aria-labelledby="screens-title">
+      <div class="gallery-heading">
+        <div class="section-heading">
+          <p class="eyebrow" data-t="screensLabel">Uygulama ekranları</p>
+          <h2 id="screens-title" data-t="screensTitle">Azimly’ye yakından bak.</h2>
+        </div>
+        <div class="gallery-controls">
+          <button class="button secondary" type="button" data-slide="-1" aria-controls="screen-track" data-t="galleryPrev">Geri</button>
+          <button class="button secondary" type="button" data-slide="1" aria-controls="screen-track" data-t="galleryNext">İleri</button>
+        </div>
+      </div>
+      <div class="screen-track" id="screen-track" tabindex="0" role="region" aria-label="Uygulama ekran görüntüleri" data-aria="gallery">
+          <figure class="screen-card"><div class="screen-image"><img src="./media/today.webp" width="420" height="913" loading="lazy" decoding="async" alt="Bugün ekranı" data-alt="screenTodayAlt"></div><figcaption data-t="screenToday">Günlük hedeflerini işaretle.</figcaption></figure>
+          <figure class="screen-card"><div class="screen-image"><img src="./media/journey.webp" width="420" height="913" loading="lazy" decoding="async" alt="Yolculuk ekranı" data-alt="screenJourneyAlt"></div><figcaption data-t="screenJourney">Zirveye adım adım yaklaş.</figcaption></figure>
+          <figure class="screen-card"><div class="screen-image"><img src="./media/stats.webp" width="420" height="913" loading="lazy" decoding="async" alt="Seri ekranı" data-alt="screenStreakAlt"></div><figcaption data-t="screenStreak">Serini takvimde gör.</figcaption></figure>
+          <figure class="screen-card"><div class="screen-image"><img src="./media/savings.webp" width="420" height="913" loading="lazy" decoding="async" alt="Birikimler ekranı" data-alt="screenSavingsAlt"></div><figcaption data-t="screenSavings">Birikim ve harcamalarını izle.</figcaption></figure>
+          <figure class="screen-card"><div class="screen-image"><img src="./media/streak.webp" width="420" height="913" loading="lazy" decoding="async" alt="Bugün ve Yolculuk ekranları" data-alt="screenStatsAlt"></div><figcaption data-t="screenStats">Gününü planla, zirveye ulaş.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="demo-section section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow" data-t="demoLabel">Etkileşimli demo</p>
+          <h2 id="demo-title" data-t="demoTitle">Bir hedefi şimdi dene.</h2>
+          <p data-t="demoBody">Bir alışkanlık seç, ulaşmak istediğin miktarı belirle ve örnek ilerleme ekle.</p>
+        </div>
+        <button type="button" class="quiz-link" id="start-quiz" data-t="quizTitle">Hangi alışkanlık sana uygun?</button>
+        <dialog id="quiz" aria-labelledby="quiz-title">
+          <form method="dialog"><button class="close" data-aria="close" aria-label="Kapat">×</button></form>
+          <p class="eyebrow" data-t="quickQuiz">Mini test</p>
+          <h2 id="quiz-title" data-t="quizTitle">Hangi alışkanlık sana uygun?</h2>
+          <div class="quiz-step" id="interests">
+            <p data-t="question1">Gün içinde en çok neye ihtiyaç duyuyorsun?</p>
+            <button type="button" data-choice="walk" data-t="motion">Masadan kalkıp hareket etmeye</button>
+            <button type="button" data-choice="read" data-t="focus">Ekrandan uzaklaşıp odaklanmaya</button>
+            <button type="button" data-choice="save" data-t="fund">Bir hayalim için para ayırmaya</button>
+          </div>
+          <div class="quiz-step" id="capacity" hidden>
+            <p data-t="question2">İlk hedefin nasıl olsun?</p>
+            <button type="button" data-size="0" data-t="easy">Yoğun bir güne bile sığsın</button>
+            <button type="button" data-size="1" data-t="medium">Beni biraz zorlasın</button>
+            <button type="button" data-size="2" data-t="hard">Daha büyük bir adım atayım</button>
+          </div>
+          <div class="quiz-step" id="suggestion" hidden>
+            <p data-t="recommended">Önerilen başlangıç hedefin</p>
+            <strong id="recommendation"></strong>
+            <button type="button" class="button primary" id="apply-recommendation" data-t="applyTemplate">Bu hedefle demoyu dene</button>
+          </div>
+          <button type="button" class="quiz-link" id="restart-quiz" data-t="again" hidden>Yeniden başla</button>
+        </dialog>
+        <div class="demo-shell" id="demo-panel">
+          <div class="demo-setup">
+            <fieldset class="habit-field">
+              <legend data-t="chooseHabit">Alışkanlık seç</legend>
+              <div class="habit-options">
+                <label class="habit-option"><input type="radio" name="habit" value="walk" checked><span><svg class="icon" aria-hidden="true"><use href="#i-walk"/></svg><span data-t="walk">Yürüyüş</span></span></label>
+                <label class="habit-option"><input type="radio" name="habit" value="read"><span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-t="read">Okuma</span></span></label>
+                <label class="habit-option"><input type="radio" name="habit" value="save"><span><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-t="save">Birikim</span></span></label>
+              </div>
+            </fieldset>
+            <form id="goal-form" novalidate>
+              <label class="field-title" for="goal" data-t="setGoal">Hedef miktarı</label>
+              <div class="goal-field">
+                <div class="input-wrap"><input id="goal" name="goal" type="number" min="1" max="100000" step="1" inputmode="numeric" required value="8000" aria-describedby="goal-error"><span id="goal-unit" aria-hidden="true">adım</span></div>
+                <button class="button secondary goal-save" type="submit" data-t="applyGoal">Hedefi kaydet</button>
+              </div>
+              <p class="field-error" id="goal-error" role="alert" hidden></p>
+              <div class="presets" id="presets" role="group" aria-label="Örnek hedefler" data-aria="presets"></div>
+            </form>
+            <p class="local-note" data-t="localNote">Demo verilerin bu tarayıcıda saklanır.</p>
+          </div>
+          <div class="demo-result">
+            <div class="result-heading">
+              <div><p class="result-label" data-t="yourProgress">İlerlemen</p><h3 id="result-title">Yürüyüş</h3></div>
+              <span class="status" id="result-status">Devam ediyor</span>
+            </div>
+            <div class="result-stats">
+              <div class="progress-ring" id="progress-ring" role="progressbar" aria-label="Hedef ilerlemesi" data-aria="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--fill:0%"><strong id="result-percent" aria-hidden="true">%0</strong></div>
+              <div><p class="result-value" id="result-value">0 / 8.000 adım</p><p class="result-remaining" id="result-remaining">8.000 adım kaldı</p></div>
+            </div>
+            <div class="demo-actions">
+              <button class="button primary" type="button" id="add-progress"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span id="add-label">1.000 adım ekle</span></button>
+              <button class="button icon-button" type="button" id="undo-progress" aria-label="Son kaydı geri al" data-aria="undo" data-title="undo" title="Son kaydı geri al" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <p class="visually-hidden" aria-live="polite" id="announcement"></p>
+      </div>
+    </section>
+
+    <section class="section wrap reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="section-heading">
+        <h2 id="reviews-title" data-t="reviewsTitle">Kullanıcı yorumları</h2>
+      </div>
+      <div class="review-viewport" tabindex="0" aria-labelledby="reviews-title" role="group">
+        <div class="review-grid" id="review-track"></div>
+      </div>
+      <div class="review-controls">
+        <button type="button" id="review-prev" aria-label="Önceki yorum" aria-controls="review-track">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+        <div class="review-dots" aria-hidden="true"></div>
+        <button type="button" id="review-next" aria-label="Sonraki yorum" aria-controls="review-track">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" id="review-play" aria-label="Otomatik geçişi duraklat" aria-controls="review-track">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></svg>
+        </button>
+      </div>
+      <template id="review-template">
+        <figure class="review-card">
+          <div class="review-rating" role="img"><span></span><span></span></div>
+          <blockquote></blockquote>
+          <figcaption>
+            <span class="review-avatar" aria-hidden="true"></span>
+            <div><strong></strong><small></small></div>
+          </figcaption>
+        </figure>
+      </template>
+    </section>
+
+    <section class="section wrap faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <h2 id="faq-title" data-t="faqTitle">Sık sorulan sorular</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary data-t="faq1">Uygulama ücretsiz mi? Premium’da neler var?</summary><p data-t="faq1Answer">Azimly’yi ücretsiz indirebilirsin. Uygulamanın özellikleri aylık Premium veya ömür boyu satın almayla açılır. Aylık plan 7 günlük denemeyle başlar ve iptal edilmezse ücretli aboneliğe dönüşür.</p></details>
+        <details id="privacy"><summary data-t="faq2">Verilerim nasıl işleniyor?</summary><p data-t="faq2Answer">Uygulama, alışkanlık ve hedef kayıtlarını cihazında saklar. Teknik hata raporlarını Ayarlar’dan yönetebilirsin. KVKK kapsamındaki haklarını uygulamanın gizlilik politikasında inceleyebilirsin. Bu web demosunun kayıtları tarayıcında kalır.</p><a data-legal href="./privacy/" data-t="privacyLink">Gizlilik politikası</a></details>
+        <details><summary data-t="faq3">İnternet olmadan kullanabilir miyim?</summary><p data-t="faq3Answer">Alışkanlık kayıtları cihazında tutulur. Anlık altın ve döviz fiyatları ile mağaza işlemleri internet bağlantısı kullanır.</p></details>
+        <details><summary data-t="faq4">Telefon değiştirirsem ilerlemem taşınır mı?</summary><p data-t="faq4Answer">Kayıtların cihazında saklanır. Telefon değiştirmeden önce Ayarlar’dan .azimly yedek dosyası oluştur ve erişebileceğin bir yerde sakla.</p></details>
+        <details><summary data-t="faq5">Kaç alışkanlık ekleyebilirim?</summary><p data-t="faq5Answer">Web demosunda üç alışkanlığı ayrı ayrı deneyebilirsin. Mobil uygulamadaki güncel sınır için destek ekibine ulaşabilirsin.</p><a data-legal href="./support/" data-t="contactLink">İletişim</a></details>
+        <details><summary data-t="faq6">Android sürümünü nereden indirebilirim?</summary><p data-t="faq6Answer">Google Play bağlantısı doğrulandığında bu sayfadaki mağaza alanına eklenecek.</p></details>
+      </div>
+    </section>
+
+    <section class="section wrap downloads" id="download" aria-labelledby="download-title">
+      <div class="download-card">
+        <div>
+          <p class="eyebrow" data-t="downloadLabel">Azimly’yi indir</p>
+          <h2 id="download-title" data-t="downloadTitle">Yarın değil, bugün başla.</h2>
+          <p data-t="downloadBody">Bir yıl sonra bugüne teşekkür edeceksin.</p>
+        </div>
+        <div class="store-actions" data-aria="stores" aria-label="Uygulama mağazaları" role="group">
+              <a target="_top" class="store-link" data-channel="final" href="https://apps.apple.com/tr/app/azimly-al%C4%B1%C5%9Fkanl%C4%B1k-takibi/id6832035430" aria-label="App Store’dan indir" data-aria="appStoreDownload" data-platform="ios">
+                <img src="./media/app-store-tr.svg" width="181" height="48" data-tr="./media/app-store-tr.svg" data-en="./media/app-store-en.svg" alt="">
+              </a>
+              <a class="android-action button primary" data-platform="android" href="#demo" data-t="androidTry">Web demosunu dene</a>
+            </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="./media/app-icon.webp" alt="" width="30" height="30"><span>Azimly</span></a>
+      <nav class="footer-links" data-aria="footerNav" aria-label="Alt bilgi">
+        <a data-legal href="./privacy/" data-t="privacyFooter">Gizlilik ve KVKK</a>
+        <a data-legal href="./terms/" data-t="termsLink">Kullanım koşulları</a>
+        <a data-legal href="./support/" data-t="contactLink">İletişim</a>
+        <button type="button" id="open-press" data-t="press">Basın kiti</button>
+        <a href="#top" data-t="backTop">Başa dön</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="store-picker" aria-labelledby="picker-title" aria-describedby="picker-subtitle">
+    <form method="dialog"><button class="close" data-aria="close" aria-label="Kapat">×</button></form>
+    <img class="picker-icon" src="./media/app-icon.webp" width="66" height="66" alt="">
+    <h2 id="picker-title" data-t="downloadLabel">Azimly’yi indir</h2>
+    <p id="picker-subtitle" data-t="pickerSubtitle">Telefonuna uygun mağazayı seç.</p>
+    <a class="store-link picker-row" data-channel="popup" href="https://apps.apple.com/tr/app/azimly-al%C4%B1%C5%9Fkanl%C4%B1k-takibi/id6832035430" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.82 2.3-4.19 2.41-4.25-1.32-1.93-3.37-2.2-4.1-2.22-1.72-.18-3.4 1.03-4.27 1.03-.9 0-2.24-1.01-3.71-.98-1.88.03-3.63 1.12-4.6 2.8-1.99 3.45-.51 8.53 1.39 11.31.95 1.36 2.06 2.88 3.54 2.83 1.45-.06 1.98-.91 3.73-.91 1.73 0 2.23.91 3.74.87 1.56-.02 2.54-1.37 3.46-2.74 1.09-1.56 1.53-3.1 1.55-3.18-.04-.01-3.11-1.19-3.14-4.56ZM14.24 4.26C15.02 3.3 15.55 2 15.4.68c-1.13.05-2.54.79-3.36 1.73-.72.83-1.37 2.18-1.2 3.45 1.27.1 2.58-.62 3.4-1.6Z"/></svg>
+      <span><strong>App Store</strong><small data-t="pickerApple">iPhone’a ücretsiz indir</small></span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
     </a>
-    <nav class="nav" aria-label="Sayfa bölümleri">
-      <a href="#ozellikler">Özellikler</a>
-      <a href="#gizlilik">Gizlilik</a>
-      <a href="#sss">Sorular</a>
-    </nav>
-    <a class="pill" href="#indir">Ücretsiz indir</a>
-  </div>
-</header>
-
-<main class="container">
-
-  <section class="hero">
-    <img class="hero-icon" src="img/icon-512.png" alt="Azimly uygulama simgesi" width="200" height="200">
-    <div class="hero-text">
-      <h1>Azimly: Alışkanlık Takibi</h1>
-      <p class="lead">Her alışkanlık bir adım. Her gün bir zirve. Tamamladıkça dağına tırman, serini koru, vazgeçme.</p>
-      <div class="stores" id="indir">
-        <a class="store" href="https://apps.apple.com/app/id6832035430">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-          <span>App Store</span>
-        </a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=com.azimly">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3.6 2.2L13.3 12L3.6 21.8C3.4 21.6 3.3 21.2 3.3 20.8V3.2C3.3 2.8 3.4 2.4 3.6 2.2Z" fill="#2196F3"/><path d="M3.6 2.2L13.3 12L16.5 8.8L5 2.2C4.5 1.9 4 1.9 3.6 2.2Z" fill="#00C853"/><path d="M3.6 21.8L13.3 12L16.5 15.2L5 21.8C4.5 22.1 4 22.1 3.6 21.8Z" fill="#F44336"/><path d="M16.5 8.8L13.3 12L16.5 15.2L20.2 13.1C21 12.6 21 11.4 20.2 10.9Z" fill="#FFC107"/></svg>
-          <span>Google Play</span>
-        </a>
-      </div>
-      <p class="note">Ücretsiz indir · Premium için ücretsiz deneme</p>
-    </div>
-  </section>
-
-  <section class="facts" aria-label="Kısa bilgiler">
-    <div class="fact"><p class="fact-label">PLATFORM</p><p class="fact-value">iOS · Android</p></div>
-    <div class="fact"><p class="fact-label">DİL</p><p class="fact-value">Türkçe</p></div>
-    <div class="fact"><p class="fact-label">HESAP</p><p class="fact-value">Gerekmez</p></div>
-    <div class="fact"><p class="fact-label">VERİLERİN</p><p class="fact-value">Telefonunda</p></div>
-  </section>
-
-  <section class="shots-section" aria-label="Ekran görüntüleri">
-    <h2>Önizleme</h2>
-    <div class="shots" tabindex="0" aria-label="Ekran görüntüleri, yana kaydır">
-      <img src="img/ss1.jpg" alt="Alışkanlığını zirveye taşı: Yolculuk ekranı" width="240" height="520" loading="lazy">
-      <img src="img/ss2.jpg" alt="Önce başla, sonra alış: Bugün ekranı" width="240" height="520" loading="lazy">
-      <img src="img/ss3.jpg" alt="Paran kontrolde: finans alışkanlıkları" width="240" height="520" loading="lazy">
-      <img src="img/ss4.jpg" alt="Zinciri kırma: seri ve istatistik" width="240" height="520" loading="lazy">
-      <img src="img/ss5.jpg" alt="Zirven seni bekliyor" width="240" height="520" loading="lazy">
-    </div>
-  </section>
-
-  <section class="section features" id="ozellikler">
-    <h2>Vazgeçmemek için <span class="accent">bir dağ</span> lazım.</h2>
-    <div class="cards">
-      <div class="card">
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9103" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M14 4v4l3-1.5z"/></svg>
-        <h3>Her gün bir zirve</h3>
-        <p>Bugünün alışkanlıkları dağına basamak olur. Her tamamladığında karakterin bir adım yukarı çıkar.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9103" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-        <h3>Tek dokunuşla işaretle</h3>
-        <p>Kitap sayfası, adım, namaz, harcama kaydı. Hazır şablonlardan seç, saniyeler içinde başla.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9103" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>
-        <h3>Zinciri kırma</h3>
-        <p>Serini gör, kalıcı bayrağa kaç gün kaldığını bil. İstatistikler emeğinin nereye gittiğini gösterir.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9103" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h2"/><path d="M3 10h18"/></svg>
-        <h3>Paran da kontrolde</h3>
-        <p>Harcama, birikim, altın ve kredi kartı borcu. Finans alışkanlıkların da aynı yerde.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9103" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4a2 2 0 1 0 0.01 0"/><path d="M9 21l2-6 3 2v4"/><path d="M7 12l3-4h4l2 4"/></svg>
-        <h3>Adım ve uyku kendiliğinden</h3>
-        <p>Apple Sağlık ve Health Connect ile adımların ve uykun otomatik gelir.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9103" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
-        <h3>Seni tanıyan hatırlatmalar</h3>
-        <p>Saat kurmana gerek yok. Azimly alışkanlığını genelde ne zaman yaptığını öğrenir, ona göre hatırlatır.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section privacy" id="gizlilik">
-    <div class="privacy-text">
-      <h2>Gizlilik</h2>
-      <p>Hesap açmazsın, verilerin sunucuya gitmez; her şey telefonunda kalır. Yalnızca uygulamayı düzeltmemiz için kimliğine bağlanmayan çökme raporları alınır.</p>
-      <a href="privacy/">Gizlilik politikasını oku</a>
-    </div>
-    <div class="badge">
-      <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF9103" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      <div><strong>Kimliğine bağlı veri yok</strong><span>Çökme verisi · anonim</span></div>
-    </div>
-  </section>
-
-  <section class="section faq" id="sss">
-    <h2>Sık sorulanlar</h2>
-    <details open>
-      <summary>Azimly ücretsiz mi?</summary>
-      <p>İndirmek ücretsiz. Premium özellikler için ücretsiz deneme sunuluyor; ardından aylık abonelik ya da tek seferlik ömür boyu seçeneği var.</p>
-    </details>
-    <details>
-      <summary>Hesap açmam gerekiyor mu?</summary>
-      <p>Hayır. Azimly hesap istemez, verilerin telefonunda kalır. Yedeğini dosya olarak alıp başka telefona taşıyabilirsin.</p>
-    </details>
-    <details>
-      <summary>Hangi alışkanlıkları takip edebilirim?</summary>
-      <p>Spor, okuma, dil, ibadet, finans, uyku, ev ve evcil hayvanlar dahil birçok hazır şablon var; her biri kendi ölçüsüyle gelir.</p>
-    </details>
-    <details>
-      <summary>Android’de de var mı?</summary>
-      <p>Evet. Azimly hem iPhone’da App Store’da hem Android’de Google Play’de.</p>
-    </details>
-  </section>
-
-  <section class="cta">
-    <img src="img/icon-512.png" alt="" width="96" height="96" loading="lazy">
-    <h2>Zirven seni <span class="accent">bekliyor.</span></h2>
-    <p>İlk adım senden. Gerisi alışkanlık.</p>
-    <div class="stores center">
-      <a class="store" href="https://apps.apple.com/app/id6832035430">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-        <span>App Store</span>
-      </a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=com.azimly">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3.6 2.2L13.3 12L3.6 21.8C3.4 21.6 3.3 21.2 3.3 20.8V3.2C3.3 2.8 3.4 2.4 3.6 2.2Z" fill="#2196F3"/><path d="M3.6 2.2L13.3 12L16.5 8.8L5 2.2C4.5 1.9 4 1.9 3.6 2.2Z" fill="#00C853"/><path d="M3.6 21.8L13.3 12L16.5 15.2L5 21.8C4.5 22.1 4 22.1 3.6 21.8Z" fill="#F44336"/><path d="M16.5 8.8L13.3 12L16.5 15.2L20.2 13.1C21 12.6 21 11.4 20.2 10.9Z" fill="#FFC107"/></svg>
-        <span>Google Play</span>
-      </a>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Azimly · <a href="mailto:emrebuzkiran59@gmail.com">emrebuzkiran59@gmail.com</a></span>
-    <nav aria-label="Yasal">
-      <a href="privacy/">Gizlilik</a>
-      <a href="terms/">Kullanım koşulları</a>
-      <a href="support/">Destek</a>
-      <a href="privacy/#en" lang="en">English</a>
-    </nav>
-  </div>
-</footer>
-
+    <a class="picker-row" id="play-picker" href="https://play.google.com/store/search?q=Azimly&amp;c=apps" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 34" aria-hidden="true"><path fill="#4285f4" d="M2 2Q1 3 1 5v24q0 2 1 3l16-15Z"/><path fill="#34a853" d="M2 2q1-1 3 0l18 10-5 5Z"/><path fill="#fbbc04" d="m23 12 6 3q3 2 0 4l-6 3-5-5Z"/><path fill="#ea4335" d="m2 32 16-15 5 5L5 32q-2 1-3 0Z"/></svg>
+      <span><strong>Google Play</strong><small data-t="pickerPlay">Android için Azimly’yi ara</small></span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+  </dialog>
+  <dialog id="press" aria-labelledby="press-title">
+    <form method="dialog"><button class="close" data-aria="close" aria-label="Kapat">×</button></form>
+    <div class="brand"><img src="./media/app-icon.webp" width="42" height="42" alt="">Azimly</div>
+    <h2 id="press-title" data-t="press">Basın kiti</h2>
+    <p data-t="pressCopy">Azimly günlük alışkanlıkları, serileri ve birikim hedeflerini takip etmeye yardımcı olur. Her tamamlanan alışkanlık, günlük dağ yolculuğunda bir adımı temsil eder.</p>
+    <p data-t="pressFiles">Uygulama simgesi, beş mağaza görseli ve iki dilde tanıtım metni.</p>
+    <a class="button primary" href="./media/Azimly-Press-Kit.zip" download data-t="zip">Basın kitini indir (ZIP)</a>
+  </dialog>
+  <aside class="mobile-download" aria-label="Azimly’yi indir" data-aria="downloadLabel">
+    <img src="./media/app-icon.webp" width="36" height="36" alt="">
+    <span><strong>Azimly</strong><small data-t="mobileSub">Hedef ve alışkanlık takibi</small></span>
+    <a class="button primary" target="_top" href="./indir/index.html?utm_source=mobile" data-platform="ios" data-t="mobileDownload">Ücretsiz indir</a>
+    <a class="button secondary" href="#demo" data-platform="android" data-t="mobileAndroid">Demoyu dene</a>
+  </aside>
 </body>
 </html>
