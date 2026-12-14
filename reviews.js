@@ -1,8 +1,8 @@
 "use strict";
 
-// Her kartın iki dildeki metni, adı ve puanı burada düzenlenir.
-// Bu 7 kart özel tasarım önizlemesi için kurgusaldır. Herkese açmadan önce değiştirin.
-// Kaynak satırını gizlemek için source boş kalır. Gerçek yorum için kaynak adını yazın.
+// Kapalı test (dahili test) kullanıcılarının geri bildirimleri (kullanıcı beyanı, 2026-12-14).
+// Kartta yıldız gösterilmez; altta "Kapalı test kullanıcısı" yazar (app.js renderReviews).
+// Yeni yorum eklerken kişinin iznini alın; ad yalnızca ad + soyadın baş harfi olsun.
 const azimlyReviews = [
   {
     name: "Elif K.",

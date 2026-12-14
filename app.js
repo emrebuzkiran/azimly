@@ -96,7 +96,7 @@ const translations = {
     recommended: "Your suggested starting goal",
     applyTemplate: "Try this goal in the demo",
     again: "Start over",
-    reviewsTitle: "User reviews",
+    reviewsTitle: "What our beta testers say",
     press: "Press kit",
     pressCopy: "Azimly helps people track daily habits, streaks and savings goals. Each completed habit represents one step up a mountain.",
     pressFiles: "App icon, five store images and a short introduction in English and Turkish.",
@@ -450,19 +450,14 @@ function renderReviews(lang) {
   const template = document.querySelector("#review-template");
   const cards = azimlyReviews.map(review => {
     const card = template.content.cloneNode(true);
-    const rating = card.querySelector(".review-rating");
-    rating.firstElementChild.textContent = "★".repeat(review.rating);
-    rating.lastElementChild.textContent = "★".repeat(5 - review.rating);
-    rating.setAttribute("aria-label", lang === "tr"
-      ? "5 üzerinden " + review.rating + " yıldız"
-      : review.rating + " out of 5 stars");
+    // Beta feedback came as words, not store ratings: no stars.
+    card.querySelector(".review-rating").remove();
     card.querySelector("blockquote").textContent = "“" + review[lang] + "”";
     card.querySelector(".review-avatar").textContent = review.name.trim()
       .split(/\s+/).slice(0, 2).map(word => word[0]).join("");
     card.querySelector("strong").textContent = review.name;
     const source = card.querySelector("small");
-    if (review.source?.trim()) source.textContent = review.source.trim();
-    else source.remove();
+    source.textContent = lang === "tr" ? "Kapalı test kullanıcısı" : "Beta tester";
     return card;
   });
   document.querySelector(".review-grid").replaceChildren(...cards);
